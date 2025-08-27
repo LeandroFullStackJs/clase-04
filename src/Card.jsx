@@ -1,4 +1,5 @@
 import React from 'react';
+import './Card.css';
 
 // Componente Card que demuestra diferentes tipos de props:
 // - Props con valores (title, subtitle, imageUrl)
@@ -31,60 +32,32 @@ const Card = ({
 
   return (
     <div 
-      className={`card ${className}`}
+      className={`card ${onClick ? 'clickable' : ''} ${className}`}
       onClick={handleCardClick}
-      style={{
-        border: '1px solid #ddd',
-        borderRadius: '8px',
-        padding: '16px',
-        margin: '16px',
-        maxWidth: '300px',
-        cursor: onClick ? 'pointer' : 'default',
-        transition: 'all 0.3s ease',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-      }}
-      onMouseEnter={(e) => {
-        if (onClick) {
-          e.target.style.transform = 'translateY(-4px)';
-          e.target.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
-        }
-      }}
-      onMouseLeave={(e) => {
-        if (onClick) {
-          e.target.style.transform = 'translateY(0)';
-          e.target.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
-        }
-      }}
     >
       {/* Imagen de la tarjeta */}
       {imageUrl && (
         <img 
           src={imageUrl} 
           alt={title}
-          style={{
-            width: '100%',
-            height: '200px',
-            objectFit: 'cover',
-            borderRadius: '4px',
-            marginBottom: '12px'
-          }}
+          className="card-image"
         />
       )}
 
       {/* Contenido principal */}
       <div className="card-content">
-        <h3 style={{ margin: '0 0 8px 0', color: '#333' }}>
+        <h3 className="card-title">
           {title}
         </h3>
         {subtitle && (
-          <p style={{ margin: '0 0 12px 0', color: '#666', fontSize: '14px' }}>
+          <p className="card-subtitle">
             {subtitle}
           </p>
         )}
         
         {/* Children - contenido personalizable */}
         {children && (
-          <div className="card-children" style={{ marginBottom: '12px' }}>
+          <div className="card-children">
             {children}
           </div>
         )}
@@ -92,19 +65,11 @@ const Card = ({
 
       {/* Botones de acción */}
       {showActions && (
-        <div className="card-actions" style={{ display: 'flex', gap: '8px' }}>
+        <div className="card-actions">
           {onClick && (
             <button 
               onClick={handleCardClick}
-              style={{
-                padding: '8px 16px',
-                backgroundColor: '#007bff',
-                color: 'white',
-                border: 'none',
-                borderRadius: '4px',
-                cursor: 'pointer',
-                flex: 1
-              }}
+              className="card-button card-button-primary"
             >
               Ver Detalles
             </button>
@@ -113,15 +78,7 @@ const Card = ({
           {onDelete && (
             <button 
               onClick={handleDelete}
-              style={{
-                padding: '8px 16px',
-                backgroundColor: '#dc3545',
-                color: 'white',
-                border: 'none',
-                borderRadius: '4px',
-                cursor: 'pointer',
-                flex: 1
-              }}
+              className="card-button card-button-danger"
             >
               Eliminar
             </button>

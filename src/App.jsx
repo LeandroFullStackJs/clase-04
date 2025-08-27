@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Card from './Card';
+import './App.css';
 
 const App = () => {
   // Estado para manejar las tarjetas
@@ -50,53 +51,26 @@ const App = () => {
   };
 
   return (
-    <div style={{ 
-      padding: '20px', 
-      fontFamily: 'Arial, sans-serif',
-      backgroundColor: '#f8f9fa',
-      minHeight: '100vh'
-    }}>
-      <header style={{ 
-        textAlign: 'center', 
-        marginBottom: '30px',
-        padding: '20px',
-        backgroundColor: 'white',
-        borderRadius: '8px',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-      }}>
-        <h1 style={{ color: '#333', margin: '0 0 10px 0' }}>
+    <div className="app-container">
+      <header className="app-header">
+        <h1 className="app-title">
           Demo de Componente React Card
         </h1>
-        <p style={{ color: '#666', margin: '0 0 20px 0' }}>
+        <p className="app-description">
           Demostración de props con valores, funciones y children
         </p>
         
         {/* Botón para agregar nueva tarjeta */}
         <button 
           onClick={handleAddCard}
-          style={{
-            padding: '12px 24px',
-            backgroundColor: '#28a745',
-            color: 'white',
-            border: 'none',
-            borderRadius: '6px',
-            cursor: 'pointer',
-            fontSize: '16px',
-            fontWeight: 'bold'
-          }}
+          className="add-card-button"
         >
           ➕ Agregar Nueva Tarjeta
         </button>
       </header>
 
       <main>
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '20px',
-          maxWidth: '1200px',
-          margin: '0 auto'
-        }}>
+        <div className="cards-grid">
           {/* Ejemplo 1: Card con todas las props */}
           <Card
             title={cards[0]?.title}
@@ -107,12 +81,7 @@ const App = () => {
             className="featured-card"
           >
             {/* Props children - contenido personalizable */}
-            <div style={{ 
-              padding: '12px', 
-              backgroundColor: '#e3f2fd', 
-              borderRadius: '4px',
-              border: '1px solid #2196f3'
-            }}>
+            <div className="card-custom-content blue">
               <strong>Contenido personalizado:</strong> Este es un ejemplo de cómo usar 
               la prop <code>children</code> para agregar contenido personalizado dentro de la tarjeta.
             </div>
@@ -127,12 +96,7 @@ const App = () => {
             showActions={false}
           >
             {/* Props children - contenido diferente */}
-            <div style={{ 
-              padding: '12px', 
-              backgroundColor: '#f3e5f5', 
-              borderRadius: '4px',
-              border: '1px solid #9c27b0'
-            }}>
+            <div className="card-custom-content purple">
               <strong>Sin botones de acción:</strong> Esta tarjeta no muestra botones 
               porque <code>showActions={false}</code>.
             </div>
@@ -151,12 +115,7 @@ const App = () => {
             onDelete={handleDeleteCard}
           >
             {/* Props children - contenido con estilos personalizados */}
-            <div style={{ 
-              padding: '12px', 
-              backgroundColor: '#fff3e0', 
-              borderRadius: '4px',
-              border: '1px solid #ff9800'
-            }}>
+            <div className="card-custom-content orange">
               <strong>Función personalizada:</strong> Esta tarjeta usa una función 
               inline en lugar de una función definida externamente.
             </div>
@@ -172,12 +131,7 @@ const App = () => {
               onClick={handleCardClick}
               onDelete={handleDeleteCard}
             >
-              <div style={{ 
-                padding: '12px', 
-                backgroundColor: '#e8f5e8', 
-                borderRadius: '4px',
-                border: '1px solid #4caf50'
-              }}>
+              <div className="card-custom-content green">
                 <strong>Tarjeta dinámica:</strong> Esta tarjeta fue agregada 
                 dinámicamente usando el estado de React.
               </div>
@@ -186,12 +140,7 @@ const App = () => {
         </div>
       </main>
 
-      <footer style={{ 
-        textAlign: 'center', 
-        marginTop: '40px',
-        padding: '20px',
-        color: '#666'
-      }}>
+      <footer className="app-footer">
         <p>
           <strong>Tipos de props demostrados:</strong><br/>
           • <strong>Props con valores:</strong> title, subtitle, imageUrl, className, showActions<br/>
